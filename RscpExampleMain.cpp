@@ -2383,6 +2383,8 @@ int LoadDataProcess() {
     static int PVon;
     time_t t_sav;
     static int idauer = 0;
+    static int checkx1 = -1;
+
 
     
     // Speicher SoC selbst berechnen
@@ -3310,6 +3312,7 @@ int LoadDataProcess() {
                         )
                     {
                         int x1 = (wetter[0].heizstabbedarf*e3dc_config.speichergroesse*.04)+1;
+                        checkx1 = x1;
                         if (temp[0]>50&&x1>=4)
                         {
                             if (iPower_PV+(100-dimm)*30000<20000&&x1>=4)
@@ -5360,7 +5363,7 @@ bDischarge = false;
         if (tasmota_status[1] == 0) printf("PV:OFF ");
         if (tasmota_status[1] == 1)
             printf("PV:ON%i ",btasmota_ch2);
-        printf("%i %i %i %2.2f° %2.2f",PVon,t_alt-wpontime,t_alt-wpofftime,isttemp,wetter[0].heizstabbedarf);
+        printf("%i %i %i %2.2f° %2.2f %i",PVon,t_alt-wpontime,t_alt-wpofftime,isttemp,wetter[0].heizstabbedarf, checkx1);
     }
 
     if (strcmp(e3dc_config.heizstab_ip, "0.0.0.0") != 0)
