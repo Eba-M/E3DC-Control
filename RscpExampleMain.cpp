@@ -5360,7 +5360,7 @@ bDischarge = false;
         if (tasmota_status[1] == 0) printf("PV:OFF ");
         if (tasmota_status[1] == 1)
             printf("PV:ON%i ",btasmota_ch2);
-        printf("%i %i %i %2.2f°",PVon,t_alt-wpontime,t_alt-wpofftime,isttemp);
+        printf("%i %i %i %2.2f° %2.2f",PVon,t_alt-wpontime,t_alt-wpofftime,isttemp,wetter[0].heizstabbedarf);
     }
 
     if (strcmp(e3dc_config.heizstab_ip, "0.0.0.0") != 0)
@@ -6791,7 +6791,7 @@ int handleResponseValue(RscpProtocol *protocol, SRscpValue *response)
                             iHeatStat[1]=0;
 
                         if (-float(iHeatStat[1]/3600000.0)>waermebedarf*.15)
-                            iHeatStat[1]=waermebedarf*-15*36000;  // wärmebedarf korrektur auf 15%
+                            iHeatStat[1]=waermebedarf*-.15*3600000.0;  // wärmebedarf korrektur auf 15%
                         if   //Soll wärmekapazität Pufferspeicher erreicht
                         (
                             temp[14]>temp[4]+60
