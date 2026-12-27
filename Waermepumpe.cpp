@@ -301,7 +301,7 @@ void mewp(std::vector<watt_s> &w,std::vector<watt_s> &e,std::vector<wetter_s>&we
                     fp = fopen(fname,"a");
                     if (!fp)
                         fp = fopen(fname,"w");
-                    snprintf(line,sizeof(line),"%2li:%2li:%2li %5.2f %5.2f %5.2f %5.2f %5.2f %7.4f° %5.2f %5.2f %5.2f  \n",rawtime%(24*3600)/3600,rawtime%(3600)/60,rawtime%(60),wetter[0].temp,zuluft,ftemp[0] - ftemp[j1] + wetter[0].temp - zuluft,ft1,wetter[0].temp - zuluft,fatemp - (ftemp[0] - ftemp[j1] + wetter[0].temp - zuluft)/96,waermebedarf1,waermebedarf,waermebedarf-waermebedarf1);
+                    snprintf(line,sizeof(line),"%2i:%2i:%2i %5.2f %5.2f %5.2f %5.2f %5.2f %7.4f° %5.2f %5.2f %5.2f  \n",int(rawtime%(24*3600)/3600),int(rawtime%(3600)/60),int(rawtime%(60)),wetter[0].temp,zuluft,ftemp[0] - ftemp[j1] + wetter[0].temp - zuluft,ft1,wetter[0].temp - zuluft,fatemp - (ftemp[0] - ftemp[j1] + wetter[0].temp - zuluft)/96,waermebedarf1,waermebedarf,waermebedarf-waermebedarf1);
                     fprintf(fp,"%s", line);
                     fclose(fp);
                 }
