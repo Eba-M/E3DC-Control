@@ -663,6 +663,7 @@ int CheckaWATTar(std::vector<watt_s> &w,std::vector<wetter_s> &wetter, float fSo
 {
     float offset;
     float SollSoc = 0;
+    float ZielSoc = 95;
     float Verbrauch;
 // Verbrauch bis solarenÜberschuss??
     int ret = 0;
@@ -781,7 +782,7 @@ int CheckaWATTar(std::vector<watt_s> &w,std::vector<wetter_s> &wetter, float fSo
             SollSoc2 = fHighprice(w,wetter,0,maxpos,(w[0].pp)*aufschlag+ Diff,ladeleistung,minsoc,maxpos,maxsoc);
             if (SollSoc>SollSoc2)
             {
-                if (SollSoc > 95) SollSoc = 95;
+                if (SollSoc > ZielSoc) SollSoc = ZielSoc;
                 if (SollSoc > maxsoc)
                     SollSoc2 = SollSoc2 + SollSoc - maxsoc;
             }
@@ -792,7 +793,7 @@ int CheckaWATTar(std::vector<watt_s> &w,std::vector<wetter_s> &wetter, float fSo
                 SollSoc = SollSoc2;
 
             } 
-            if (SollSoc > 95-reserve) SollSoc = 95-reserve;
+            if (SollSoc > ZielSoc-reserve) SollSoc = ZielSoc-reserve;
             // Der Speicher soll nicht leer herumstehen, zum Tiefstkurs laden.
             if ((SollSoc < 0.5)&&(fSoC < 0.5)&&(lw==0)) SollSoc = 1;
             if ((SollSoc>fSoC+0.5)&&        // Damit es kein Überschwingen gibt, wird 2% weniger als das Soll geladen
