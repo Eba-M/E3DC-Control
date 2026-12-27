@@ -1831,7 +1831,7 @@ int wolfstatus()
         if (wolf_fp != NULL)
         {
 //            if (e3dc_config.debug)
-                printf("Wo%i",now-wolf_t);
+                printf("Wo%i",int(now-wolf_t));
             
             while (fgets(path, 4096, wolf_fp) != NULL)
             {
