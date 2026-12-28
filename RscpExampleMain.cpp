@@ -1746,6 +1746,10 @@ int wolfstatus()
                 wo.AK = "HL";
                 wphl = wolf.size();
                 wolf.push_back(wo);
+                wo.feld = "Aktuelle Sekundärleistung";
+                wo.AK = "SL";
+                wpsl = wolf.size();
+                wolf.push_back(wo);
                 wo.feld = "Leistungsaufnahme (WP + EHZ)";
                 wo.AK = "PW";
                 wppw = wolf.size();
@@ -1871,10 +1875,15 @@ int wolfstatus()
                 
                 cJSON_Delete(wolf_json);
                 iPower_WP = wolf[wppw].wert*1000;
-                if (wolf[wphl].wert>0)
+                if (wolf[wphl].wert>0&&wolf[wphl].t>wolf[wpsl].t)
                     iHeat_WP = wolf[wphl].wert*1000;
                 else
-                    iHeat_WP = 0;
+                {
+                    if (wolf[wpsl].wert>0&&wolf[wpsl].t>=wolf[wphl].t)
+                        iHeat_WP = wolf[wpsl].wert*1000;
+                    else
+                        iHeat_WP = 0;
+                }
                 if (iPower_WP==0&&ALV>0&&(wetter.size()>0)&&wetter[0].wpbedarf>0&&tasmota_status[0]==0) // keine EVU sperre und WP Anforderung
                     iPower_WP = 700;
                 else
@@ -4413,9 +4422,9 @@ bDischarge = false;
 //            if (e3dc_config.DV)
             printf("\n");
             if (l2.size()>0)
-            printf("fsoue1 %2i:%2i %5.2f %2i ",l2.begin()->hh%(24*3600)/3600,l2.begin()->hh%(3600)/60,fsoue1,l2.size());
+            printf("fsoue1 %2i:%2i %5.2f %2i ",int(l2.begin()->hh%(24*3600)/3600),(l2.begin()->hh%(3600)/60),fsoue1,l2.size());
             if (l1.size()>0)
-            printf("fsoue2 %2i:%2i %5.2f %2i ",l1.begin()->hh%(24*3600)/3600,l1.begin()->hh%(3600)/60,fsoue2,l1.size());
+            printf("fsoue2 %2i:%2i %5.2f %2i ",int(l1.begin()->hh%(24*3600)/3600),int(l1.begin()->hh%(3600)/60),fsoue2,l1.size());
             printf(" iFc %i",iFc);
             if (iFc > e3dc_config.maximumLadeleistung)
             {
