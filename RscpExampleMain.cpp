@@ -2439,8 +2439,6 @@ int LoadDataProcess() {
         iGridStat[Gridstat] = iGridStat[Gridstat] + fPower_Grid*(t-myt_alt);
         static wetter_s w_alt;
 
-
-
         int schalter900 = 0;
         int schalter3600 = 0;
 
@@ -2490,8 +2488,8 @@ int LoadDataProcess() {
                 //              if ((t_alt%(900))>(t%(900)))  // alle 15 min wegschreiben
             {
 // Gridwerte speichern, wenn Monatswechsel, speichern, Werte löschen, neue Monatdatei anlegen
-                
-                pFile = fopen(fnameGrid,"wb");       // datei zurückschreiben
+                DateienSichern();
+/*                pFile = fopen(fnameGrid,"wb");       // datei zurückschreiben
                 if (pFile!=NULL)
                 {
                     x1 = fwrite (iGridStat , sizeof(int32_t), sizeof(iGridStat)/sizeof(int32_t), pFile);
@@ -2518,6 +2516,7 @@ int LoadDataProcess() {
                     fwrite (iWeekhourWP , sizeof(uint32_t), sizeof(iWeekhourWP)/sizeof(uint32_t), pFile);
                     fclose (pFile);
                 }
+ */
             }
 //            if (((myt_alt+3600)%(24*3600))>((t+3600)%(24*3600)))
             ptm = localtime(&t);
@@ -2618,6 +2617,8 @@ int LoadDataProcess() {
                     iDayStat[DayStat-1]=0;
                     iDayStat[DayStat-2]=0;
                     fclose(fp);
+                    DateienSichern();
+                    
                 }
             }
 // folgende Tagesdatei löschen
@@ -5403,7 +5404,7 @@ bDischarge = false;
 
                     )
                 printf("%s %0.1f ",wolf[j].AK.c_str(),wolf[j].wert);
-            if (j==6&&wetter.size()>0)
+            if (j==wpalv&&wetter.size()>0)
                 printf("%i %0.0fW %0.1f %0.1f%c[K\n", ALV, wetter[0].wpbedarf*e3dc_config.speichergroesse*40,wetter[0].waerme,wetter[0].cop,27 );
 
         }
